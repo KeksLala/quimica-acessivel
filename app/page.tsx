@@ -3,7 +3,7 @@ import { Caderno, Faixas, Flor, Sorriso } from "./components/Decoracao";
 
 /* Textos da capa — editem à vontade */
 const AUTORAS = "Kessen Lara e Maria Luiza";
-const PROJETO = "Projeto PROINTER 3";
+const PROJETO = "Projeto PROINTER 4";
 const DESCRICAO = [
   "O Química Acessível é uma proposta de plataforma educativa que busca promover um ensino de Química mais inclusivo, oferecendo diferentes formas de acesso ao conhecimento para estudantes com e sem deficiência.",
   "Atualmente, o projeto está em fase inicial de desenvolvimento, com foco na nomenclatura de hidrocarbonetos. A proposta é utilizar atividades interativas e recursos de acessibilidade, como descrições em áudio, recursos visuais adaptáveis, feedback sonoro e tátil, além de estratégias que favoreçam a participação de estudantes com deficiência visual e auditiva.",
