@@ -1,26 +1,271 @@
 @import "tailwindcss";
 
+/*
+ * Variante para estilos exclusivos do modo baixa visão.
+ * Uso: className="baixa-visao:border-4"
+ */
+@custom-variant baixa-visao (&:where([data-modo="baixa-visao"], [data-modo="baixa-visao"] *));
+
+/* ==========================================================================
+   TOKENS — MODO PADRÃO (identidade visual Poppins)
+   Todas as combinações texto/fundo abaixo têm contraste ≥ 7:1 (WCAG AAA).
+   As cores pastel da identidade NÃO são usadas como cor de texto sobre
+   branco (contraste < 3:1): elas aparecem apenas como fundo, com texto escuro.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Escala de texto controlada pela barra de acessibilidade (A− / A+) */
+  --escala: 1;
+  --escala-modo: 1;
+
+  /* Superfícies e texto */
+  --fundo: #fffdf8; /* creme do caderno da identidade */
+  --superficie: #ffffff;
+  --superficie-destaque: #f3eefb;
+  --texto: #2b2527; /* grafite — 14,8:1 sobre o fundo */
+  --texto-suave: #4a4245; /* 9,6:1 sobre o fundo */
+  --borda: #2b2527;
+  --borda-largura: 2px;
+
+  /* Ações */
+  --primaria: #6034ac; /* violeta — 8,0:1 sobre o fundo */
+  --primaria-texto: #ffffff; /* 8,1:1 sobre a primária */
+  --link: #6034ac;
+  --foco: #6034ac;
+  --foco-contorno: #ffffff;
+
+  /*
+   * Cores dos prefixos (uma por número de carbonos).
+   * O roxo original (#DF6BEC) foi trocado por um violeta escuro porque ficava
+   * parecido demais com o rosa. Mesmo assim, cor nunca é o único sinal: cada
+   * prefixo também tem uma forma com o número de carbonos nos vértices.
+   */
+  --met: #ff92f1; /* rosa      — texto escuro 7,6:1 */
+  --met-texto: #2b2527;
+  --et: #8ddcb4; /* verde     — texto escuro 9,3:1 */
+  --et-texto: #2b2527;
+  --prop: #feb131; /* laranja   — texto escuro 8,3:1 */
+  --prop-texto: #2b2527;
+  --but: #f9f78d; /* amarelo   — texto escuro 13,4:1 */
+  --but-texto: #2b2527;
+  --pent: #6034ac; /* violeta   — texto branco 8,1:1 */
+  --pent-texto: #ffffff;
+
+  /* Forma e espaçamento */
+  --raio: 1rem;
+  --alvo-min: 3rem; /* altura mínima de botões (48px na escala 100%) */
+  --entrelinha: 1.6;
+  --espaco-letras: 0;
+  --espaco-palavras: 0;
+  --espaco-paragrafo: 1em;
+  --traco-forma: 6; /* espessura das linhas nas formas dos prefixos */
 }
 
+/* ==========================================================================
+   TOKENS — MODO BAIXA VISÃO
+   Fundo preto, texto branco, destaques em amarelo. Cores dos prefixos
+   clareadas e saturadas para funcionar sobre preto (todas ≥ 9:1 com texto
+   preto). Bordas mais grossas, alvos maiores e foco duplo.
+   ========================================================================== */
+[data-modo="baixa-visao"] {
+  --escala-modo: 1.15;
+
+  --fundo: #000000;
+  --superficie: #141414;
+  --superficie-destaque: #141414;
+  --texto: #ffffff; /* 21:1 */
+  --texto-suave: #e6e6e6; /* 16,8:1 */
+  --borda: #ffffff;
+  --borda-largura: 3px;
+
+  --primaria: #f9fb64; /* amarelo — 19:1 com texto preto */
+  --primaria-texto: #000000;
+  --link: #f9fb64;
+  --foco: #f9fb64;
+  --foco-contorno: #000000;
+
+  --met: #ffa3cf; /* 11,4:1 com texto preto */
+  --met-texto: #000000;
+  --et: #3be59d; /* 12,9:1 */
+  --et-texto: #000000;
+  --prop: #ff9b51; /* 10,1:1 */
+  --prop-texto: #000000;
+  --but: #f9fb64; /* 19,0:1 */
+  --but-texto: #000000;
+  --pent: #c09aff; /* 9,3:1 */
+  --pent-texto: #000000;
+
+  --alvo-min: 3.5rem;
+  --entrelinha: 1.7;
+  --traco-forma: 8;
+}
+
+/* Espaçamento amplo (critério WCAG 1.4.12) */
+[data-espacamento="amplo"] {
+  --entrelinha: 2;
+  --espaco-letras: 0.12em;
+  --espaco-palavras: 0.16em;
+  --espaco-paragrafo: 2em;
+}
+
+/* Disponibiliza os tokens como classes do Tailwind: bg-fundo, text-texto,
+   bg-met, text-met-texto, rounded-cartao etc. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-destaque: var(--superficie-destaque);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borda: var(--borda);
+  --color-primaria: var(--primaria);
+  --color-primaria-texto: var(--primaria-texto);
+  --color-link: var(--link);
+
+  --color-met: var(--met);
+  --color-met-texto: var(--met-texto);
+  --color-et: var(--et);
+  --color-et-texto: var(--et-texto);
+  --color-prop: var(--prop);
+  --color-prop-texto: var(--prop-texto);
+  --color-but: var(--but);
+  --color-but-texto: var(--but-texto);
+  --color-pent: var(--pent);
+  --color-pent-texto: var(--pent-texto);
+
+  --radius-cartao: var(--raio);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    /* 112,5% = 18px de base; multiplicado pela escala escolhida e pelo modo */
+    font-size: calc(112.5% * var(--escala) * var(--escala-modo));
+    background: var(--fundo);
+  }
+
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    line-height: var(--entrelinha);
+    letter-spacing: var(--espaco-letras);
+    word-spacing: var(--espaco-palavras);
+    /* palavras longas quebram com hífen em vez de vazar da tela no zoom */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Links sempre sublinhados: a informação não depende só da cor */
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Foco visível em qualquer fundo: anel colorido + contorno de separação */
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--foco-contorno);
+  }
+  [data-modo="baixa-visao"] :focus-visible {
+    outline-width: 5px;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 9px var(--foco-contorno);
+  }
+
+  .prosa p + p {
+    margin-top: var(--espaco-paragrafo);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   COMPONENTES
+   ========================================================================== */
+@layer components {
+  .botao {
+    display: inline-flex;
+    flex-wrap: wrap; /* com texto grande, o estado desce para a linha de baixo */
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: var(--alvo-min);
+    min-width: var(--alvo-min);
+    padding: 0.5em 1.1em;
+    border: var(--borda-largura) solid var(--borda);
+    border-radius: 1.4em; /* pílula em 1 linha, sem virar oval quando quebra */
+    background: var(--superficie);
+    color: var(--texto);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease;
+  }
+  .botao:hover {
+    transform: translateY(-1px);
+  }
+  .botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+
+  /* Ação principal */
+  .botao-primario {
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    border-color: var(--primaria);
+  }
+
+  /* Botões liga/desliga: o estado aparece pela cor E pelo texto/ícone */
+  .botao[aria-pressed="true"] {
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    border-color: var(--primaria);
+  }
+
+  .cartao {
+    background: var(--superficie);
+    border: var(--borda-largura) solid var(--borda);
+    border-radius: var(--raio);
+  }
+
+  /* Faixa decorativa com as cores da identidade */
+  .faixa-identidade {
+    height: 0.5rem;
+    background: linear-gradient(
+      to right,
+      var(--met) 0 20%,
+      var(--et) 20% 40%,
+      var(--prop) 40% 60%,
+      var(--but) 60% 80%,
+      var(--pent) 80% 100%
+    );
+  }
+
+  .pular-conteudo {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 50;
+  }
+  .pular-conteudo:focus {
+    top: 1rem;
+  }
 }
