@@ -50,6 +50,14 @@
   --pent: #6034ac; /* violeta   — texto branco 8,1:1 */
   --pent-texto: #ffffff;
 
+  /* Retorno das respostas (sempre junto com ícone e texto) */
+  --acerto: #8ddcb4; /* texto escuro 9,3:1 */
+  --acerto-texto: #2b2527;
+  --erro: #ffb3a8; /* texto escuro 8,8:1 */
+  --erro-texto: #2b2527;
+  /* bolinhas sem dica de cor */
+  --carbono-neutro: #b8b8b8;
+
   /* Capa (landing) e decoração — só enfeite, nunca carrega informação */
   --capa: #8ddcb4; /* verde da identidade */
   --decor-rosa: #ff92f1;
@@ -58,6 +66,12 @@
   --decor-amarelo: #f9f78d;
   --decor-verde: #8ddcb4;
   --decor-papel: #fff8ee;
+  /* flores: coloridas no padrão, amarelas na baixa visão */
+  --flor-a: var(--decor-rosa);
+  --flor-a-interna: var(--decor-roxo);
+  --flor-a-centro: var(--decor-laranja);
+  --flor-b: var(--decor-roxo);
+  --flor-b-centro: var(--decor-amarelo);
 
   /* Forma e espaçamento */
   --raio: 1rem;
@@ -104,6 +118,16 @@
   --pent-texto: #000000;
 
   --capa: #000000;
+  --acerto: #3be59d;
+  --acerto-texto: #000000;
+  --erro: #ff8f80;
+  --erro-texto: #000000;
+  --carbono-neutro: #bdbdbd;
+  --flor-a: #f9fb64;
+  --flor-a-interna: #fff7b0;
+  --flor-a-centro: #ffffff;
+  --flor-b: #f9fb64;
+  --flor-b-centro: #ffffff;
 
   --alvo-min: 3.5rem;
   --entrelinha: 1.7;
@@ -142,6 +166,10 @@
   --color-pent: var(--pent);
   --color-pent-texto: var(--pent-texto);
   --color-capa: var(--capa);
+  --color-acerto: var(--acerto);
+  --color-acerto-texto: var(--acerto-texto);
+  --color-erro: var(--erro);
+  --color-erro-texto: var(--erro-texto);
 
   --radius-cartao: var(--raio);
   --font-sans: var(--font-poppins), system-ui, sans-serif;
@@ -271,7 +299,8 @@
     background: var(--primaria);
     color: var(--primaria-texto);
     border-color: var(--primaria);
-    box-shadow: none;
+    /* anel preto separa o botão das flores amarelas atrás dele */
+    box-shadow: 0 0 0 0.5rem var(--fundo);
   }
 
   /* Cartão branco da capa: sem borda no padrão (como no mockup), borda
@@ -315,4 +344,50 @@
   .pular-conteudo:focus {
     top: 1rem;
   }
+}
+
+/* Balões das etapas: esconde o triângulo padrão do <summary> (o ícone de
+   seta já indica que abre) e anima a abertura quando o sistema permite */
+.etapa summary::-webkit-details-marker {
+  display: none;
+}
+.etapa[open] > div {
+  animation: descer 200ms ease-out;
+}
+@keyframes descer {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Jogo: animações de retorno (desligadas por prefers-reduced-motion) */
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes saltar {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.anim-tremer {
+  animation: tremer 350ms ease-in-out;
+}
+.anim-saltar {
+  animation: saltar 350ms ease-out;
+}
+/* bolinha acesa na contagem do acerto */
+.carbono {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 150ms ease-out;
+}
+.carbono-aceso {
+  transform: scale(1.18);
 }
