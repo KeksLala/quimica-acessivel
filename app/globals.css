@@ -391,3 +391,32 @@
 .carbono-aceso {
   transform: scale(1.18);
 }
+
+/* Gaveta lateral do gabarito (<dialog>) */
+.gaveta {
+  margin: 0 0 0 auto;
+  width: min(24rem, 92vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-left: var(--borda-largura) solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto);
+  overflow-y: auto;
+}
+.gaveta::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.gaveta[open] {
+  animation: entrar-lado 220ms ease-out;
+}
+@keyframes entrar-lado {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}

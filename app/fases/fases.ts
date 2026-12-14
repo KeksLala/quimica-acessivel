@@ -71,10 +71,10 @@ const PENTANO: Estrutura = {
 // Cadeia principal de 3 (prop) na horizontal; 1 carbono (met) para cima no meio
 const METILPROPANO: Estrutura = {
   atomos: [
-    { x: 0, y: 70, prefixo: "prop", ordem: 0 },
-    { x: 80, y: 70, prefixo: "prop", ordem: 1 },
-    { x: 160, y: 70, prefixo: "prop", ordem: 2 },
-    { x: 80, y: 0, prefixo: "met", ordem: 3 },
+    { x: 0, y: 70, prefixo: "prop", ordem: 1 },
+    { x: 80, y: 70, prefixo: "prop", ordem: 2 },
+    { x: 160, y: 70, prefixo: "prop", ordem: 3 },
+    { x: 80, y: 0, prefixo: "met", ordem: 0 },
   ],
   ligacoes: [
     [0, 1],
@@ -88,11 +88,11 @@ const METILPROPANO: Estrutura = {
 // Cadeia principal de 4 (but) em zigue-zague; 1 carbono (met) no carbono 2
 const METILBUTANO: Estrutura = {
   atomos: [
-    { x: 0, y: 110, prefixo: "but", ordem: 0 },
-    { x: 70, y: 70, prefixo: "but", ordem: 1 },
-    { x: 140, y: 110, prefixo: "but", ordem: 2 },
-    { x: 210, y: 70, prefixo: "but", ordem: 3 },
-    { x: 70, y: 0, prefixo: "met", ordem: 4 },
+    { x: 0, y: 110, prefixo: "but", ordem: 1 },
+    { x: 70, y: 70, prefixo: "but", ordem: 2 },
+    { x: 140, y: 110, prefixo: "but", ordem: 3 },
+    { x: 210, y: 70, prefixo: "but", ordem: 4 },
+    { x: 70, y: 0, prefixo: "met", ordem: 0 },
   ],
   ligacoes: [
     [0, 1],
@@ -150,7 +150,7 @@ export const FASE_A: Fase = {
   ],
 };
 
-/** Número total de carbonos (usado nos pulsos de vibração do acerto). */
+/** Número total de carbonos da estrutura. */
 export function totalDeCarbonos(estrutura: Estrutura) {
   return estrutura.atomos.length;
 }

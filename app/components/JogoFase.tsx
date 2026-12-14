@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { totalDeCarbonos, type Fase } from "../fases/fases";
-import { PASSO_MS, vibrarAcerto, vibrarErro, vibrarFaseConcluida } from "../lib/feedback";
+import type { Fase } from "../fases/fases";
+import { agendaDoAcerto, vibrarAcerto, vibrarErro, vibrarFaseConcluida } from "../lib/feedback";
+import { CLASSES_PREFIXO, gruposDoNome } from "../lib/prefixos";
 import EstruturaMolecular from "./EstruturaMolecular";
+import Gabarito from "./Gabarito";
 import NomeColorido from "./NomeColorido";
 
 /*
@@ -53,23 +55,30 @@ export default function JogoFase({ fase }: { fase: Fase }) {
   const [fim, setFim] = useState(false);
 
   const perguntaRef = useRef<HTMLHeadingElement>(null);
+  const estruturaRef = useRef<HTMLElement>(null);
   const proximaRef = useRef<HTMLButtonElement>(null);
   const fimRef = useRef<HTMLHeadingElement>(null);
 
   const total = fase.exercicios.length;
   const exercicio = fase.exercicios[indice];
-  const carbonos = totalDeCarbonos(exercicio.estrutura);
   const ultimo = indice + 1 >= total;
 
-  // Acerto: as bolinhas acendem uma a uma, no mesmo ritmo dos pulsos
+  // Acerto: as bolinhas acendem uma a uma, no mesmo ritmo dos pulsos de
+  // vibração (um grupo por prefixo, na ordem do nome)
+  const correta = exercicio.correta;
   useEffect(() => {
     if (!acertou) return;
-    proximaRef.current?.focus();
-    const id = setInterval(() => {
-      setAcesos((a) => (a >= carbonos ? a : a + 1));
-    }, PASSO_MS);
-    return () => clearInterval(id);
-  }, [acertou, carbonos]);
+    // mostra a estrutura no alto da tela para ver as bolinhas acendendo
+    // (a mensagem de acerto fica presa embaixo)
+    const semAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    estruturaRef.current?.scrollIntoView({ block: "start", behavior: semAnimacao ? "auto" : "smooth" });
+    proximaRef.current?.focus({ preventScroll: true });
+    const grupos = gruposDoNome(correta).map((g) => g.carbonos);
+    const timers = agendaDoAcerto(grupos).inicios.map((t, k) =>
+      setTimeout(() => setAcesos(k + 1), t),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [acertou, correta]);
 
   // Novo exercício: leva o foco para a pergunta (teclado e leitor de tela)
   useEffect(() => {
@@ -84,9 +93,8 @@ export default function JogoFase({ fase }: { fase: Fase }) {
     if (acertou || erradas.includes(opcao)) return;
     if (opcao === exercicio.correta) {
       setAcertou(true);
-      setAcesos(1);
       setResultados((r) => [...r, erradas.length === 0 ? "primeira" : "depois"]);
-      vibrarAcerto(carbonos);
+      vibrarAcerto(gruposDoNome(opcao).map((g) => g.carbonos));
     } else {
       setErradas((e) => [...e, opcao]);
       vibrarErro();
@@ -176,26 +184,29 @@ export default function JogoFase({ fase }: { fase: Fase }) {
   /* ---------- exercício ---------- */
   return (
     <div className="flex flex-col gap-5">
-      {/* Progresso */}
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-lg font-bold">
-          <span className="sr-only">Exercício </span>
-          {indice + 1} / {total}
-        </span>
-        <ol className="flex gap-2" aria-hidden="true">
-          {fase.exercicios.map((ex, i) => (
-            <li
-              key={ex.id}
-              className={`h-4 w-4 rounded-full border-[length:var(--borda-largura)] border-borda ${
-                i < indice || (i === indice && acertou) ? "bg-primaria" : i === indice ? "bg-superficie-destaque" : "bg-superficie"
-              } ${i === indice ? "scale-125" : ""}`}
-            />
-          ))}
-        </ol>
+      {/* Progresso + gabarito */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="text-lg font-bold">
+            <span className="sr-only">Exercício </span>
+            {indice + 1} / {total}
+          </span>
+          <ol className="flex gap-2" aria-hidden="true">
+            {fase.exercicios.map((ex, i) => (
+              <li
+                key={ex.id}
+                className={`h-4 w-4 rounded-full border-[length:var(--borda-largura)] border-borda ${
+                  i < indice || (i === indice && acertou) ? "bg-primaria" : i === indice ? "bg-superficie-destaque" : "bg-superficie"
+                } ${i === indice ? "scale-125" : ""}`}
+              />
+            ))}
+          </ol>
+        </div>
+        <Gabarito />
       </div>
 
       {/* Pergunta */}
-      <section aria-labelledby="pergunta" className="cartao flex flex-col items-center gap-4 p-5 sm:p-8">
+      <section ref={estruturaRef} aria-labelledby="pergunta" className="cartao scroll-mt-3 flex flex-col items-center gap-4 p-5 sm:p-8">
         <p className="inline-flex items-center gap-2 self-start rounded-full border-[length:var(--borda-largura)] border-borda bg-superficie-destaque px-3 py-1 text-sm font-semibold">
           {exercicio.apoioDeCor ? (
             <>
@@ -271,8 +282,26 @@ export default function JogoFase({ fase }: { fase: Fase }) {
                 <IconeCerto className="h-9 w-9" />
                 Acertou!
               </p>
-              <p className="text-lg font-semibold">
-                {carbonos} carbonos · <NomeColorido nome={exercicio.correta} />
+              <p className="text-xl">
+                <NomeColorido nome={correta} />
+              </p>
+              {/* um grupo por prefixo: as bolinhas são os pulsos da vibração */}
+              <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-lg font-semibold">
+                {gruposDoNome(correta).map((g, i) => (
+                  <span key={i} className="inline-flex items-center gap-2">
+                    <span className={`${CLASSES_PREFIXO[g.prefixo]} rounded-md border-2 border-borda px-1.5`}>
+                      {g.prefixo.toUpperCase()}
+                    </span>
+                    <span className="flex gap-1" aria-hidden="true">
+                      {Array.from({ length: g.carbonos }, (_, k) => (
+                        <span key={k} className="h-3.5 w-3.5 rounded-full border-2 border-borda bg-acerto-texto" />
+                      ))}
+                    </span>
+                    <span className="sr-only">
+                      {g.carbonos} {g.carbonos === 1 ? "carbono" : "carbonos"}
+                    </span>
+                  </span>
+                ))}
               </p>
               {exercicio.explicacao.map((frase) => (
                 <p key={frase}>{frase}</p>

@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 const ETAPAS: { titulo: string; intro: string; fase?: string }[] = [
   {
     titulo: "Introdução aos hidrocarbonetos e alcanos",
-    fase: "/jogo/fase-a",
     intro:
       "Neste módulo, serão apresentados os conceitos iniciais sobre hidrocarbonetos, suas características e composição. O estudante conhecerá os alcanos, suas estruturas e as regras básicas utilizadas em sua nomenclatura.",
   },
@@ -28,6 +27,7 @@ const ETAPAS: { titulo: string; intro: string; fase?: string }[] = [
   },
   {
     titulo: "Exercícios gerais de nomenclatura",
+    fase: "/jogo/fase-a",
     intro:
       "Neste módulo, serão reunidos exercícios para revisar e colocar em prática os conhecimentos adquiridos nas etapas anteriores. As atividades envolverão a identificação de estruturas moleculares e a construção de nomenclaturas.",
   },
@@ -40,18 +40,17 @@ export default function Jogo() {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-14 px-4 py-10 sm:px-6">
       {/* Abertura */}
       <section aria-labelledby="titulo-inicio" className="cartao flex flex-col items-start gap-5 p-6 sm:p-10">
-        <h1 id="titulo-inicio" className="text-2xl font-bold leading-tight sm:text-4xl">
-          Nomenclatura de hidrocarbonetos
+        <h1 id="titulo-inicio" className="text-3xl font-bold leading-tight sm:text-4xl">
+          Vamos aprender!
         </h1>
-        <p className="max-w-2xl text-lg text-texto-suave">
-          Conte os carbonos e descubra o nome.
-        </p>
-        <Link href="/jogo/fase-a" className="botao botao-primario text-lg">
-          <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" aria-hidden="true">
-            <path d="M6 3.5v17l14-8.5z" fill="currentColor" />
+        <p className="text-lg text-texto-suave">Nomenclatura de hidrocarbonetos.</p>
+
+        <a href="#etapas" className="botao botao-primario text-lg">
+          Começar a jornada
+          <svg viewBox="0 0 24 24" className="h-[1.1em] w-[1.1em]" aria-hidden="true">
+            <path d="M12 4v14M6 12l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Jogar a Fase A
-        </Link>
+        </a>
       </section>
 
       {/* Sistema de prefixos */}
@@ -83,7 +82,7 @@ export default function Jogo() {
         <h2 id="titulo-etapas" className="text-2xl font-bold">
           Etapas
         </h2>
-        <p className="text-texto-suave">Toque em uma etapa para ver a introdução.</p>
+        <p className="text-texto-suave">Toque em cada etapa para ler. O jogo está na última.</p>
         <ol className="flex flex-col gap-4">
           {ETAPAS.map((etapa, i) => (
             <li key={etapa.titulo}>
@@ -116,7 +115,7 @@ export default function Jogo() {
                         <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" aria-hidden="true">
                           <path d="M6 3.5v17l14-8.5z" fill="currentColor" />
                         </svg>
-                        Praticar: Fase A
+                        Jogar
                       </Link>
                     </p>
                   )}

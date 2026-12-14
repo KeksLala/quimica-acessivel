@@ -51,3 +51,18 @@ export function partesDoNome(nome: string): ParteDoNome[] {
   if (inicio < nome.length) partes.push({ texto: nome.slice(inicio) });
   return partes;
 }
+
+export type GrupoDoNome = { prefixo: IdPrefixo; carbonos: number };
+
+/**
+ * Prefixos de um nome, na ordem em que aparecem, com o número de carbonos
+ * de cada um. "2-metilbutano" → [{met, 1}, {but, 4}]
+ */
+export function gruposDoNome(nome: string): GrupoDoNome[] {
+  return partesDoNome(nome)
+    .filter((p): p is Required<ParteDoNome> => Boolean(p.prefixo))
+    .map((p) => ({
+      prefixo: p.prefixo,
+      carbonos: PREFIXOS.find((x) => x.id === p.prefixo)?.carbonos ?? 0,
+    }));
+}
