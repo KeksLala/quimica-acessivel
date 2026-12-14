@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Cabecalho from "../components/Cabecalho";
 import FormaPrefixo from "../components/FormaPrefixo";
 import { CLASSES_PREFIXO, PREFIXOS } from "../lib/prefixos";
@@ -7,13 +8,29 @@ export const metadata: Metadata = {
   title: "Etapas",
 };
 
-// Etapas propostas no documento base (ainda em discussão)
-const ETAPAS = [
-  "Introdução aos hidrocarbonetos e alcanos",
-  "Cadeias carbônicas e ramificações",
-  "Alcenos e alcinos",
-  "Numeração das cadeias",
-  "Exercícios gerais de nomenclatura",
+// Etapas do protótipo: por enquanto só a introdução de cada uma
+const ETAPAS: { titulo: string; intro: string; fase?: string }[] = [
+  {
+    titulo: "Introdução aos hidrocarbonetos e alcanos",
+    fase: "/jogo/fase-a",
+    intro:
+      "Neste módulo, serão apresentados os conceitos iniciais sobre hidrocarbonetos, suas características e composição. O estudante conhecerá os alcanos, suas estruturas e as regras básicas utilizadas em sua nomenclatura.",
+  },
+  {
+    titulo: "Cadeias carbônicas e ramificações",
+    intro:
+      "Neste módulo, serão trabalhadas as diferentes organizações das cadeias carbônicas, abordando suas classificações e características. Também serão exploradas as ramificações, sua identificação e localização nas estruturas orgânicas.",
+  },
+  {
+    titulo: "Alcenos e alcinos",
+    intro:
+      "Neste módulo, serão estudados os hidrocarbonetos que apresentam ligações duplas e triplas entre átomos de carbono. O estudante aprenderá a identificar as insaturações, compreender sua localização e aplicar as regras de nomenclatura desses compostos.",
+  },
+  {
+    titulo: "Exercícios gerais de nomenclatura",
+    intro:
+      "Neste módulo, serão reunidos exercícios para revisar e colocar em prática os conhecimentos adquiridos nas etapas anteriores. As atividades envolverão a identificação de estruturas moleculares e a construção de nomenclaturas.",
+  },
 ];
 
 export default function Jogo() {
@@ -29,12 +46,12 @@ export default function Jogo() {
         <p className="max-w-2xl text-lg text-texto-suave">
           Conte os carbonos e descubra o nome.
         </p>
-        <a href="#etapas" className="botao botao-primario text-lg">
-          Começar
-          <svg viewBox="0 0 24 24" className="h-[1.2em] w-[1.2em]" aria-hidden="true">
-            <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <Link href="/jogo/fase-a" className="botao botao-primario text-lg">
+          <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" aria-hidden="true">
+            <path d="M6 3.5v17l14-8.5z" fill="currentColor" />
           </svg>
-        </a>
+          Jogar a Fase A
+        </Link>
       </section>
 
       {/* Sistema de prefixos */}
@@ -66,20 +83,45 @@ export default function Jogo() {
         <h2 id="titulo-etapas" className="text-2xl font-bold">
           Etapas
         </h2>
-        <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4">
-          {ETAPAS.map((titulo, i) => (
-            <li key={titulo} className="cartao flex flex-wrap items-start gap-4 p-5">
-              <span
-                className="flex h-[var(--alvo-min)] w-[var(--alvo-min)] shrink-0 items-center justify-center rounded-full bg-primaria text-xl font-bold text-primaria-texto"
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">
-                <span className="sr-only">Etapa {i + 1}: </span>
-                <span className="text-lg font-semibold leading-snug">{titulo}</span>
-                <span className="text-texto-suave">Em breve</span>
-              </div>
+        <p className="text-texto-suave">Toque em uma etapa para ver a introdução.</p>
+        <ol className="flex flex-col gap-4">
+          {ETAPAS.map((etapa, i) => (
+            <li key={etapa.titulo}>
+              {/* <details> abre e fecha sem JavaScript e já é acessível por teclado */}
+              <details className="etapa cartao group">
+                <summary className="flex min-h-[var(--alvo-min)] cursor-pointer rounded-[calc(var(--raio)-var(--borda-largura))] list-none items-center gap-4 p-5">
+                  <span
+                    className="flex h-[var(--alvo-min)] w-[var(--alvo-min)] shrink-0 items-center justify-center rounded-full bg-primaria text-xl font-bold text-primaria-texto"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 text-lg font-semibold leading-snug">
+                    <span className="sr-only">Etapa {i + 1}: </span>
+                    {etapa.titulo}
+                  </span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-7 w-7 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </summary>
+                <div className="prosa rounded-b-[calc(var(--raio)-var(--borda-largura))] border-t-[length:var(--borda-largura)] border-borda bg-superficie-destaque px-5 py-5 sm:pl-[calc(var(--alvo-min)+2.25rem)]">
+                  <p>{etapa.intro}</p>
+                  {etapa.fase && (
+                    <p>
+                      <Link href={etapa.fase} className="botao botao-primario">
+                        <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" aria-hidden="true">
+                          <path d="M6 3.5v17l14-8.5z" fill="currentColor" />
+                        </svg>
+                        Praticar: Fase A
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              </details>
             </li>
           ))}
         </ol>

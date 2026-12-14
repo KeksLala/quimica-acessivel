@@ -31,3 +31,23 @@ export const CLASSES_PREFIXO: Record<IdPrefixo, string> = {
   but: "bg-but text-but-texto",
   pent: "bg-pent text-pent-texto",
 };
+
+export type ParteDoNome = { texto: string; prefixo?: IdPrefixo };
+
+/**
+ * Separa um nome em partes, marcando os prefixos para colorir.
+ * "2-metilpropano" → ["2-", MET(met), "il", PROP(prop), "ano"]
+ */
+export function partesDoNome(nome: string): ParteDoNome[] {
+  const partes: ParteDoNome[] = [];
+  const regex = /pent|prop|but|met|et/g;
+  let inicio = 0;
+  for (const m of nome.matchAll(regex)) {
+    const i = m.index ?? 0;
+    if (i > inicio) partes.push({ texto: nome.slice(inicio, i) });
+    partes.push({ texto: m[0], prefixo: m[0] as IdPrefixo });
+    inicio = i + m[0].length;
+  }
+  if (inicio < nome.length) partes.push({ texto: nome.slice(inicio) });
+  return partes;
+}
