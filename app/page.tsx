@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Caderno, Faixas, Flor, Sorriso } from "./components/Decoracao";
 
 /* Textos da capa — editem à vontade */
-const AUTORAS = "Kessen Souza e Maria Lira";
+const AUTORAS = "Kessen Lara e Maria Luiza";
 const PROJETO = "Projeto PROINTER 3";
 const DESCRICAO = [
   "O Química Acessível é uma proposta de plataforma educativa que busca promover um ensino de Química mais inclusivo, oferecendo diferentes formas de acesso ao conhecimento para estudantes com e sem deficiência.",
