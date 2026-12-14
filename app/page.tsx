@@ -1,69 +1,64 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Caderno, Faixas, Flor, Sorriso } from "./components/Decoracao";
 
-export default function Home() {
+/* Textos da capa — editem à vontade */
+const AUTORAS = "Kessen Souza e Maria Lira";
+const PROJETO = "Projeto PROINTER 3";
+const DESCRICAO =
+  "Um protótipo de jogo para aprender o nome dos hidrocarbonetos, pensado para estudantes surdos e com baixa visão. Ainda somos iniciantes e o projeto está em construção.";
+
+export default function Capa() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative isolate flex flex-1 flex-col overflow-hidden bg-capa">
+      {/* Enfeites de fundo (somem na baixa visão) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 baixa-visao:hidden">
+        <Faixas canto="superior" className="absolute -right-16 -top-16 w-60 sm:-right-10 sm:w-96" />
+        <Faixas
+          canto="inferior"
+          cores={["var(--decor-rosa)", "var(--decor-amarelo)", "var(--decor-laranja)"]}
+          className="absolute -bottom-24 -right-24 w-72 sm:w-[28rem]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-           aqui que eu edi{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <Flor
+          petalas={10}
+          cor="var(--decor-roxo)"
+          centro="var(--decor-amarelo)"
+          className="absolute -bottom-10 -left-12 w-44 sm:w-60"
+        />
+        <Flor petalas={8} cor="var(--decor-roxo)" centro="var(--decor-amarelo)" className="absolute left-3 top-36 w-8 sm:top-44 sm:w-10" />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
+        <section aria-labelledby="titulo-capa" className="cartao-capa relative w-full px-6 pb-10 pt-12 sm:px-10 sm:pb-12">
+          {/* enfeites no canto do cartão */}
+          <Flor
+            cor="var(--decor-rosa)"
+            corInterna="var(--decor-roxo)"
+            className="pointer-events-none absolute -left-5 -top-8 w-16 sm:-left-8 sm:-top-10 sm:w-24 baixa-visao:hidden"
+          />
+          <Sorriso className="pointer-events-none absolute -bottom-7 -left-4 w-14 sm:-bottom-9 sm:-left-7 sm:w-20 baixa-visao:hidden" />
+
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+            <div className="flex min-w-0 flex-col gap-3 md:flex-1">
+              <h1 id="titulo-capa" className="text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">
+                Química Acessível
+              </h1>
+              <p className="font-bold">Por: {AUTORAS}</p>
+              <div className="prosa mt-2 text-texto-suave sm:text-lg">
+                <p>{PROJETO}</p>
+                <p>{DESCRICAO}</p>
+              </div>
+            </div>
+            <Caderno className="mx-auto w-52 shrink-0 sm:w-64 md:w-72 baixa-visao:hidden" />
+          </div>
+        </section>
+
+        <Link href="/jogo" className="botao botao-capa">
+          <svg viewBox="0 0 24 24" className="h-[0.9em] w-[0.9em]" aria-hidden="true">
+            <path d="M6 3.5v17l14-8.5z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          Jogar
+        </Link>
+      </div>
     </div>
   );
 }

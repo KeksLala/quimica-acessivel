@@ -50,6 +50,15 @@
   --pent: #6034ac; /* violeta   — texto branco 8,1:1 */
   --pent-texto: #ffffff;
 
+  /* Capa (landing) e decoração — só enfeite, nunca carrega informação */
+  --capa: #8ddcb4; /* verde da identidade */
+  --decor-rosa: #ff92f1;
+  --decor-roxo: #df6bec; /* roxo original, mantido apenas como enfeite */
+  --decor-laranja: #feb131;
+  --decor-amarelo: #f9f78d;
+  --decor-verde: #8ddcb4;
+  --decor-papel: #fff8ee;
+
   /* Forma e espaçamento */
   --raio: 1rem;
   --alvo-min: 3rem; /* altura mínima de botões (48px na escala 100%) */
@@ -94,6 +103,8 @@
   --pent: #c09aff; /* 9,3:1 */
   --pent-texto: #000000;
 
+  --capa: #000000;
+
   --alvo-min: 3.5rem;
   --entrelinha: 1.7;
   --traco-forma: 8;
@@ -130,6 +141,7 @@
   --color-but-texto: var(--but-texto);
   --color-pent: var(--pent);
   --color-pent-texto: var(--pent-texto);
+  --color-capa: var(--capa);
 
   --radius-cartao: var(--raio);
   --font-sans: var(--font-poppins), system-ui, sans-serif;
@@ -238,6 +250,41 @@
     background: var(--primaria);
     color: var(--primaria-texto);
     border-color: var(--primaria);
+  }
+
+  /* Botão grande da capa: branco com borda grafite; amarelo na baixa visão */
+  .botao-capa {
+    min-height: 4.5rem;
+    width: 100%;
+    max-width: 22rem;
+    padding-inline: 2rem;
+    border-width: calc(var(--borda-largura) + 1px);
+    font-size: 1.75rem;
+    font-weight: 700;
+    box-shadow: 0 6px 0 var(--borda);
+  }
+  .botao-capa:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--borda);
+  }
+  [data-modo="baixa-visao"] .botao-capa {
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    border-color: var(--primaria);
+    box-shadow: none;
+  }
+
+  /* Cartão branco da capa: sem borda no padrão (como no mockup), borda
+     branca grossa na baixa visão */
+  .cartao-capa {
+    background: var(--superficie);
+    border: var(--borda-largura) solid transparent;
+    border-radius: 1.75rem;
+    box-shadow: 0 10px 30px rgb(43 37 39 / 0.12);
+  }
+  [data-modo="baixa-visao"] .cartao-capa {
+    border-color: var(--borda);
+    box-shadow: none;
   }
 
   .cartao {

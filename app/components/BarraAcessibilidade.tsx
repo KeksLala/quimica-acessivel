@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ESCALAS,
   assinarPreferencias,
@@ -35,6 +35,9 @@ export default function BarraAcessibilidade() {
     obterPreferenciasServidor,
   );
 
+  // No celular as opções extras ficam recolhidas para não ocupar a tela
+  const [aberto, setAberto] = useState(false);
+
   const percentual = Math.round(ESCALAS[prefs.escala] * 100);
   const podeDiminuir = prefs.escala > 0;
   const podeAumentar = prefs.escala < ESCALAS.length - 1;
@@ -53,7 +56,7 @@ export default function BarraAcessibilidade() {
       aria-label="Opções de acessibilidade"
       className="border-b-[length:var(--borda-largura)] border-borda bg-superficie"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
         <button
           type="button"
           className="botao"
@@ -68,6 +71,32 @@ export default function BarraAcessibilidade() {
           <Estado ligado={prefs.baixaVisao} />
         </button>
 
+        <button
+          type="button"
+          className="botao lg:hidden"
+          aria-expanded={aberto}
+          aria-controls="mais-opcoes"
+          onClick={() => setAberto(!aberto)}
+        >
+          <svg viewBox="0 0 24 24" className="h-[1.3em] w-[1.3em]" aria-hidden="true">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" strokeWidth="2.4" />
+            <circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" strokeWidth="2.4" />
+          </svg>
+          Mais opções
+          <svg
+            viewBox="0 0 24 24"
+            className={`h-[1em] w-[1em] transition-transform ${aberto ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        <div
+          id="mais-opcoes"
+          className={`${aberto ? "flex" : "hidden"} w-full flex-wrap items-center gap-3 lg:flex lg:w-auto`}
+        >
         <div role="group" aria-label="Tamanho do texto" className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -119,6 +148,7 @@ export default function BarraAcessibilidade() {
           Vibração
           <Estado ligado={prefs.vibracao} />
         </button>
+        </div>
       </div>
     </section>
   );

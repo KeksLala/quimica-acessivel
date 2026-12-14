@@ -12,7 +12,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Química Acessível — Nomenclatura de hidrocarbonetos",
+  title: {
+    default: "Química Acessível — Nomenclatura de hidrocarbonetos",
+    template: "%s — Química Acessível",
+  },
   description:
     "Jogo inclusivo para aprender a nomenclatura de hidrocarbonetos, pensado para estudantes surdos e com baixa visão.",
 };
@@ -41,19 +44,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <BarraAcessibilidade />
-
-        <header className="bg-fundo">
-          <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-5 sm:px-6">
-            <svg viewBox="0 0 48 48" className="h-12 w-12 shrink-0" aria-hidden="true">
-              <path d="M10 34 L24 14 L38 34" fill="none" stroke="var(--texto)" strokeWidth="4" strokeLinejoin="round" />
-              <circle cx="10" cy="34" r="7" fill="var(--met)" stroke="var(--texto)" strokeWidth="2.5" />
-              <circle cx="24" cy="14" r="7" fill="var(--et)" stroke="var(--texto)" strokeWidth="2.5" />
-              <circle cx="38" cy="34" r="7" fill="var(--prop)" stroke="var(--texto)" strokeWidth="2.5" />
-            </svg>
-            <p className="min-w-0 text-xl font-bold leading-tight">Química Acessível</p>
-          </div>
-          <div className="faixa-identidade" aria-hidden="true" />
-        </header>
 
         <main id="conteudo" tabIndex={-1} className="flex flex-1 flex-col">
           {children}
